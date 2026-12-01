@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adithya K U | Data Analyst</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7faf8;
+            color: #26352d;
+            line-height: 1.7;
+        }
+
+        header {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #198754;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #26352d;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #198754;
+        }
+
+        .hero {
+            padding: 90px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: linear-gradient(135deg, #ffffff, #eaf5ee);
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .tag {
+            color: #198754;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        h1 span {
+            color: #198754;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #59675e;
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #198754;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #126b40;
+        }
+
+        .button-outline {
+            background: transparent;
+            color: #198754;
+            border: 1px solid #198754;
+        }
+
+        .button-outline:hover {
+            color: white;
+        }
+
+        .hero-circle {
+            min-width: 220px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: #198754;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 65px;
+            font-weight: bold;
+            box-shadow: 0 15px 40px rgba(25,135,84,0.2);
+        }
+
+        section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #718078;
+            margin-bottom: 40px;
+        }
+
+        .about {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            color: #59675e;
+            font-size: 17px;
+        }
+
+        .skills {
+            background: white;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 18px;
+        }
+
+        .skill {
+            background: #f1f8f3;
+            border: 1px solid #dceee2;
+            padding: 22px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: bold;
+            color: #198754;
+        }
+
+        .experience-card {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-left: 5px solid #198754;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .experience-card h3 {
+            color: #198754;
+            margin-bottom: 5px;
+        }
+
+        .date {
+            color: #7b8980;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .projects {
+            background: white;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #f7faf8;
+            border: 1px solid #e3ece6;
+            border-radius: 12px;
+            padding: 28px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .project-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            margin-bottom: 10px;
+            color: #198754;
+        }
+
+        .project-card p {
+            color: #65736a;
+            margin-bottom: 15px;
+        }
+
+        .project-tools {
+            font-size: 13px;
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .education-card {
+            max-width: 700px;
+            margin: auto;
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .contact {
+            background: #eaf5ee;
+            text-align: center;
+        }
+
+        .contact p {
+            margin-bottom: 25px;
+            color: #59675e;
+        }
+
+        footer {
+            background: #20352a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 12px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 60px 6%;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .hero-circle {
+                width: 150px;
+                height: 150px;
+                min-width: 150px;
+                font-size: 45px;
+            }
+
+            section {
+                padding: 55px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Adithya K U</div>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="tag">DATA ANALYST</div>
+
+        <h1>Hello, I'm <span>Adithya K U</span></h1>
+
+        <p>
+            Data Analyst with experience in analytics training,
+            Power BI dashboards, data visualization and
+            machine learning projects. I enjoy transforming
+            data into meaningful business insights.
+        </p>
+
+        <a href="#projects" class="button">View My Projects</a>
+
+        <a href="#contact" class="button button-outline">Contact Me</a>
+    </div>
+
+    <div class="hero-circle">AK</div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">A little introduction</p>
+
+    <div class="about">
+        <p>
+            I am a B.Voc Software Development graduate from
+            St. Mary's College Autonomous, Thrissur.
+            I have practical exposure to data analytics through
+            my internship, hands-on projects and my current
+            role as a Data Analyst Trainer at Zoople Technologies.
+        </p>
+
+        <br>
+
+        <p>
+            My interests include business intelligence,
+            data visualization, data cleaning, exploratory
+            data analysis and machine learning.
+            I aim to use data to understand business problems
+            and support better decision-making.
+        </p>
+    </div>
+</section>
+
+<section id="skills" class="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-subtitle">Tools and technologies</p>
+
+    <div class="skill-grid">
+        <div class="skill">Power BI</div>
+        <div class="skill">Excel</div>
+        <div class="skill">SQL / MySQL</div>
+        <div class="skill">Python</div>
+        <div class="skill">Tableau</div>
+        <div class="skill">R Programming</div>
+        <div class="skill">Power Query</div>
+        <div class="skill">DAX</div>
+        <div class="skill">Data Cleaning</div>
+        <div class="skill">EDA</div>
+        <div class="skill">Machine Learning</div>
+        <div class="skill">Data Visualization</div>
+    </div>
+</section>
+
+<section id="experience">
+    <h2 class="section-title">Experience</h2>
+    <p class="section-subtitle">Professional journey</p>
+
+    <div class="experience-card">
+        <h3>Data Analyst Trainer</h3>
+        <strong>Zoople Technologies</strong>
+
+        <div class="date">July 2026 – Present</div>
+
+        <ul>
+            <li>Train learners in data analytics tools and concepts.</li>
+            <li>Teach Power BI, Excel, Python, SQL, Tableau and R.</li>
+            <li>Explain data cleaning, EDA, visualization and dashboards.</li>
+            <li>Guide learners through practical analytics projects.</li>
+        </ul>
+    </div>
+
+    <br>
+
+    <div class="experience-card">
+        <h3>Data Analytics Intern</h3>
+        <strong>WebCastle Media Technologies</strong>
+
+        <div class="date">March 2026 – June 2026</div>
+
+        <ul>
+            <li>Worked with e-commerce data for analytics.</li>
+            <li>Created interactive Power BI dashboards.</li>
+            <li>Performed data cleaning and exploratory analysis.</li>
+            <li>Used Power Query, DAX and KPI reporting.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="projects" class="projects">
+    <h2 class="section-title">My Projects</h2>
+    <p class="section-subtitle">
+        Practical projects showcasing my analytical skills
+    </p>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+            <div class="project-icon">📊</div>
+
+            <h3>Food Delivery Analytics Dashboard</h3>
+
+            <p>
+                An interactive Power BI dashboard designed
+                to analyze sales, delivery performance and
+                customer trends.
+            </p>
+
+            <div class="project-tools">
+                Power BI · Power Query · DAX
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-icon">📈</div>
+
+            <h3>Website Traffic Analytics</h3>
+
+            <p>
+                An Excel dashboard using Pivot Tables,
+                charts and formulas to analyze website
+                traffic and user engagement.
+            </p>
+
+            <div class="project-tools">
+                Excel · Pivot Tables · Charts
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-icon">🤖</div>
+
+            <h3>Fetal Health Classification</h3>
+
+            <p>
+                A machine learning project using
+                classification algorithms to predict
+                fetal health categories from data.
+            </p>
+
+            <div class="project-tools">
+                Python · Pandas · Machine Learning
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="education">
+    <h2 class="section-title">Education</h2>
+    <p class="section-subtitle">Academic background</p>
+
+    <div class="education-card">
+        <h3>Bachelor of Vocational Studies</h3>
+        <p>Software Development</p>
+        <p>St. Mary's College Autonomous, Thrissur</p>
+        <strong>Graduated: 2026</strong>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <h2 class="section-title">Let's Connect</h2>
+
+    <p>
+        Interested in data analytics opportunities
+        or collaborating on projects?
+    </p>
+
+    <a href="mailto:adithyaunnikrishnankk@gmail.com"
+       class="button">
+        Email Me
+    </a>
+
+    <a href="https://www.linkedin.com/in/adithyaku"
+       target="_blank"
+       class="button button-outline">
+        LinkedIn
+    </a>
+
+    <br><br>
+
+    <p>
+        <strong>Phone:</strong> 9562481749
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 Adithya K U | Data Analyst Portfolio</p>
+</footer>
+
+</body>
+</html>
