@@ -1,517 +1,263 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adithya K U | Data Analyst</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adithya K U | Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbfcfa;--ink:#16212e;--muted:#5d6b78;--grid:#dde4e0;--head:#eef2ef;
+  --green:#1b7f52;--dirty:#fff0b3;--bad:#c93a3a;--sel:#2f6fed;--onacc:#fff;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#121a24;--ink:#e6edf3;--muted:#92a1b0;--grid:#263340;--head:#192431;--green:#4cc38a;--dirty:#4a4220;--bad:#ff7b7b;--sel:#7aa7ff;--onacc:#0b1a12}
+}
+:root[data-theme="dark"]{--paper:#121a24;--ink:#e6edf3;--muted:#92a1b0;--grid:#263340;--head:#192431;--green:#4cc38a;--dirty:#4a4220;--bad:#ff7b7b;--sel:#7aa7ff;--onacc:#0b1a12}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px);height:100%}
+body{font:400 17px/1.65 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:64px 64px;background-position:-1px -1px;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--head)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--paper);opacity:.86}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+/* formula bar + sheet tabs */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--head);border-bottom:1px solid var(--grid)}
+.bar .wrap{display:flex;align-items:center;gap:14px;min-height:50px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.fx{font:italic 600 15px "Bricolage Grotesque",serif;padding:2px 10px;border:1px solid var(--grid);background:var(--paper);border-radius:4px}
+.formula{flex:1;min-width:160px;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:4px;overflow-x:auto;order:3;width:100%}
+.tabs a{text-decoration:none;font-size:14px;font-weight:500;padding:5px 16px;border:1px solid var(--grid);border-bottom:0;border-radius:6px 6px 0 0;background:var(--paper);color:var(--muted);white-space:nowrap}
+.tabs a[aria-current="true"]{color:var(--ink);background:var(--paper);box-shadow:inset 0 3px 0 var(--green);font-weight:600}
+#theme{border:1px solid var(--grid);background:var(--paper);color:var(--ink);border-radius:6px;padding:4px 12px;font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f7faf8;
-            color: #26352d;
-            line-height: 1.7;
-        }
+/* hero */
+.hero{padding:64px 0 48px}
+h1{font-size:clamp(46px,9vw,92px);font-weight:800;letter-spacing:-.025em}
+.lead{font:600 clamp(22px,3.4vw,32px)/1.25 "Bricolage Grotesque",sans-serif;margin:14px 0 12px;max-width:21em}
+.sub{color:var(--muted);max-width:56ch;margin-bottom:26px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:11px 22px;border-radius:6px;border:2px solid var(--green);margin:0 8px 8px 0}
+.btn.solid{background:var(--green);color:var(--onacc)}
+.btn:hover{filter:brightness(1.1)}
+.demo{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.sheet{background:var(--paper);border:1px solid var(--grid);border-radius:6px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--grid);padding:5px 10px;text-align:left;white-space:nowrap}
+thead th{background:var(--head);color:var(--muted);font-weight:500;text-align:center;font-size:12px}
+tbody th{background:var(--head);color:var(--muted);font-weight:500;width:34px;text-align:center;font-size:12px}
+thead tr.names th{color:var(--ink);font-weight:600;font-size:13px;text-align:left}
+td{transition:background .4s}
+td.dirty{background:var(--dirty);box-shadow:inset 0 0 0 1px var(--bad)}
+td.fixed{animation:fix 1.1s ease-out}
+@keyframes fix{from{background:var(--green);color:var(--onacc)}to{background:transparent}}
+tr.gone td{padding-block:0;font-size:0;border-width:0;opacity:0;transition:all .6s}
+tr.gone th{padding-block:0;font-size:0;border-width:0;transition:all .6s}
+.note{font-size:13px;color:var(--muted);padding:6px 10px}
+.panel{border-left:3px solid var(--green);padding-left:16px}
+.panel h2{font-size:20px;margin-bottom:8px}
+.steps{list-style:none;padding:0;font-size:15px}
+.steps li{color:var(--muted);padding-left:26px;position:relative;transition:color .3s}
+.steps li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:12px;border:2px solid var(--grid);border-radius:50%}
+.steps li.on{color:var(--ink)}
+.steps li.on::before{background:var(--green);border-color:var(--green)}
+.chart{margin-top:14px;opacity:0;transition:opacity .5s}
+.chart.show{opacity:1}
+.bars div{height:26px;margin:6px 0;display:flex;align-items:center}
+.bars i{display:block;height:100%;width:0;background:var(--green);border-radius:0 4px 4px 0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bars span{font-size:13px;margin-left:8px}
+.bars b{display:inline-block;width:62px;font-size:13px;font-weight:500}
+.replay{margin-top:12px;background:none;border:1px solid var(--grid);color:var(--ink);border-radius:6px;padding:5px 14px;font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer}
 
-        header {
-            background: white;
-            padding: 18px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 22px;
-            font-weight: bold;
-            color: #198754;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #26352d;
-            margin-left: 22px;
-            font-size: 14px;
-        }
-
-        nav a:hover {
-            color: #198754;
-        }
-
-        .hero {
-            padding: 90px 8%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-            background: linear-gradient(135deg, #ffffff, #eaf5ee);
-        }
-
-        .hero-content {
-            max-width: 700px;
-        }
-
-        .tag {
-            color: #198754;
-            font-weight: bold;
-            letter-spacing: 2px;
-            font-size: 13px;
-        }
-
-        h1 {
-            font-size: 48px;
-            line-height: 1.2;
-            margin: 15px 0;
-        }
-
-        h1 span {
-            color: #198754;
-        }
-
-        .hero p {
-            font-size: 17px;
-            color: #59675e;
-            margin-bottom: 25px;
-        }
-
-        .button {
-            display: inline-block;
-            background: #198754;
-            color: white;
-            padding: 12px 25px;
-            border-radius: 6px;
-            text-decoration: none;
-            margin-right: 10px;
-            font-weight: bold;
-        }
-
-        .button:hover {
-            background: #126b40;
-        }
-
-        .button-outline {
-            background: transparent;
-            color: #198754;
-            border: 1px solid #198754;
-        }
-
-        .button-outline:hover {
-            color: white;
-        }
-
-        .hero-circle {
-            min-width: 220px;
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            background: #198754;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 65px;
-            font-weight: bold;
-            box-shadow: 0 15px 40px rgba(25,135,84,0.2);
-        }
-
-        section {
-            padding: 70px 8%;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 32px;
-            margin-bottom: 12px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: #718078;
-            margin-bottom: 40px;
-        }
-
-        .about {
-            max-width: 850px;
-            margin: auto;
-            text-align: center;
-            color: #59675e;
-            font-size: 17px;
-        }
-
-        .skills {
-            background: white;
-        }
-
-        .skill-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 18px;
-        }
-
-        .skill {
-            background: #f1f8f3;
-            border: 1px solid #dceee2;
-            padding: 22px;
-            text-align: center;
-            border-radius: 10px;
-            font-weight: bold;
-            color: #198754;
-        }
-
-        .experience-card {
-            max-width: 850px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-left: 5px solid #198754;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
-        }
-
-        .experience-card h3 {
-            color: #198754;
-            margin-bottom: 5px;
-        }
-
-        .date {
-            color: #7b8980;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
-
-        .projects {
-            background: white;
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .project-card {
-            background: #f7faf8;
-            border: 1px solid #e3ece6;
-            border-radius: 12px;
-            padding: 28px;
-            transition: 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-        }
-
-        .project-icon {
-            font-size: 35px;
-            margin-bottom: 15px;
-        }
-
-        .project-card h3 {
-            margin-bottom: 10px;
-            color: #198754;
-        }
-
-        .project-card p {
-            color: #65736a;
-            margin-bottom: 15px;
-        }
-
-        .project-tools {
-            font-size: 13px;
-            color: #198754;
-            font-weight: bold;
-        }
-
-        .education-card {
-            max-width: 700px;
-            margin: auto;
-            text-align: center;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-        }
-
-        .contact {
-            background: #eaf5ee;
-            text-align: center;
-        }
-
-        .contact p {
-            margin-bottom: 25px;
-            color: #59675e;
-        }
-
-        footer {
-            background: #20352a;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            font-size: 14px;
-        }
-
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            nav a {
-                margin: 0 7px;
-                font-size: 12px;
-            }
-
-            .hero {
-                flex-direction: column-reverse;
-                text-align: center;
-                padding: 60px 6%;
-            }
-
-            h1 {
-                font-size: 36px;
-            }
-
-            .hero-circle {
-                width: 150px;
-                height: 150px;
-                min-width: 150px;
-                font-size: 45px;
-            }
-
-            section {
-                padding: 55px 6%;
-            }
-        }
-    </style>
+/* sections */
+section.s{padding:56px 0;border-top:1px solid var(--grid)}
+h2.t{font-size:clamp(30px,5vw,44px);font-weight:800;margin-bottom:18px;letter-spacing:-.015em}
+.about p{max-width:62ch;margin-bottom:14px}
+dl{display:grid;grid-template-columns:110px 1fr;gap:6px 16px;margin-top:22px;max-width:62ch;font-size:15px}
+dt{color:var(--muted)}
+.slicers{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.slicers button{font:500 14px "IBM Plex Sans",sans-serif;border:1px solid var(--grid);background:var(--paper);color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.slicers button[aria-pressed="true"]{background:var(--sel);border-color:var(--sel);color:var(--paper)}
+#count{color:var(--muted);font-size:14px;min-height:1.6em;margin-bottom:22px}
+.entry{transition:opacity .35s,filter .35s}
+.entry.dim{opacity:.28;filter:grayscale(1)}
+h3.g{font-size:15px;color:var(--muted);font-weight:600;margin:30px 0 10px}
+.job{display:grid;grid-template-columns:170px 1fr;gap:6px 24px;padding:18px 0;border-top:1px solid var(--grid)}
+.job .when{color:var(--muted);font-size:15px}
+.job h4{font:700 21px "Bricolage Grotesque",sans-serif}
+.job ul{padding-left:20px;margin-top:8px}
+.job li{margin-bottom:4px}
+details.entry{border:1px solid var(--grid);border-radius:6px;margin-bottom:12px;background:var(--paper)}
+summary{cursor:pointer;padding:16px 18px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+summary::-webkit-details-marker{display:none}
+summary h4{font:700 21px "Bricolage Grotesque",sans-serif}
+summary small{color:var(--muted);font-size:14px}
+summary::after{content:"+";font:600 22px "Bricolage Grotesque",sans-serif;color:var(--green);margin-left:auto}
+details[open] summary::after{content:"\2212"}
+.pbody{padding:0 18px 18px;display:grid;grid-template-columns:1fr minmax(160px,230px);gap:18px;align-items:center}
+.pbody p{max-width:56ch}
+svg.viz{width:100%;height:auto;color:var(--green)}
+details[open] .b{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+details[open] .ln{stroke-dasharray:300;animation:draw 1.4s ease-out both}
+@keyframes draw{from{stroke-dashoffset:300}}
+details[open] .cell{animation:pop .6s ease-out both}
+@keyframes pop{from{opacity:0}}
+.contact a.big{display:block;font:700 clamp(22px,4vw,34px)/1.3 "Bricolage Grotesque",sans-serif;text-decoration:none;margin-bottom:6px;overflow-wrap:anywhere}
+.contact a.big:hover{color:var(--green)}
+footer{padding:26px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--grid)}
+@media (max-width:760px){
+  .demo,.pbody{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr}
+  dl{grid-template-columns:90px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-
-<header>
-    <div class="logo">Adithya K U</div>
-
-    <nav>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+<header class="bar">
+  <div class="wrap">
+    
+    <button id="theme" type="button">Light / dark</button>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a>
     </nav>
+  </div>
 </header>
 
+<main>
 <section class="hero">
-    <div class="hero-content">
-        <div class="tag">DATA ANALYST</div>
+  <div class="wrap">
+    <h1>Adithya K U</h1>
+    <p class="lead">Data analyst. I turn messy rows into clear answers.</p>
+    <p class="sub">Power BI dashboards, SQL and Python analysis, and a daily habit of explaining data to learners as a trainer at Zoople Technologies.</p>
+    <a class="btn solid" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a>
 
-        <h1>Hello, I'm <span>Adithya K U</span></h1>
-
-        <p>
-            Data Analyst with experience in analytics training,
-            Power BI dashboards, data visualization and
-            machine learning projects. I enjoy transforming
-            data into meaningful business insights.
-        </p>
-
-        <a href="#projects" class="button">View My Projects</a>
-
-        <a href="#contact" class="button button-outline">Contact Me</a>
-    </div>
-
-    <div class="hero-circle">AK</div>
+  </div>
 </section>
 
-<section id="about">
-    <h2 class="section-title">About Me</h2>
-    <p class="section-subtitle">A little introduction</p>
-
-    <div class="about">
-        <p>
-            I am a B.Voc Software Development graduate from
-            St. Mary's College Autonomous, Thrissur.
-            I have practical exposure to data analytics through
-            my internship, hands-on projects and my current
-            role as a Data Analyst Trainer at Zoople Technologies.
-        </p>
-
-        <br>
-
-        <p>
-            My interests include business intelligence,
-            data visualization, data cleaning, exploratory
-            data analysis and machine learning.
-            I aim to use data to understand business problems
-            and support better decision-making.
-        </p>
-    </div>
+<section class="s about" id="about">
+  <div class="wrap">
+    <h2 class="t">About</h2>
+    <p>I’m a B.Voc Software Development graduate who moved into data analytics through a certified course, an internship and hands-on projects.</p>
+    <p>Right now I teach Power BI, Excel, Tableau, SQL, Python, R, machine learning and n8n automation to learners. Explaining a concept twice a day is the fastest way to understand it, and it has made me better at presenting insights to people who don’t work with data.</p>
+    <p>I’m looking for an analyst role where I can work on real business data and help a team make decisions.</p>
+    <dl>
+      <dt>Education</dt><dd>B.Voc Software Development, St. Mary’s College Autonomous, Thrissur (2026)</dd>
+      <dt>Languages</dt><dd>English, Malayalam, Hindi</dd>
+    </dl>
+  </div>
 </section>
 
-<section id="skills" class="skills">
-    <h2 class="section-title">Technical Skills</h2>
-    <p class="section-subtitle">Tools and technologies</p>
+<section class="s" id="work">
+  <div class="wrap">
+    <h2 class="t">Work</h2>
+    <p>Pick a tool to see where I’ve used it.</p>
+    <div class="slicers" id="slicers" role="group" aria-label="Filter by tool"></div>
+    <p id="count" aria-live="polite"></p>
 
-    <div class="skill-grid">
-        <div class="skill">Power BI</div>
-        <div class="skill">Excel</div>
-        <div class="skill">SQL / MySQL</div>
-        <div class="skill">Python</div>
-        <div class="skill">Tableau</div>
-        <div class="skill">R Programming</div>
-        <div class="skill">Power Query</div>
-        <div class="skill">DAX</div>
-        <div class="skill">Data Cleaning</div>
-        <div class="skill">EDA</div>
-        <div class="skill">Machine Learning</div>
-        <div class="skill">Data Visualization</div>
-    </div>
-</section>
-
-<section id="experience">
-    <h2 class="section-title">Experience</h2>
-    <p class="section-subtitle">Professional journey</p>
-
-    <div class="experience-card">
-        <h3>Data Analyst Trainer</h3>
-        <strong>Zoople Technologies</strong>
-
-        <div class="date">July 2026 – Present</div>
-
+    <h3 class="g">Experience</h3>
+    <article class="entry job" data-tools="powerbi excel tableau sql python r ml n8n">
+      <div class="when">July 2026 to present</div>
+      <div>
+        <h4>Data Analyst Trainer, Zoople Technologies</h4>
         <ul>
-            <li>Train learners in data analytics tools and concepts.</li>
-            <li>Teach Power BI, Excel, Python, SQL, Tableau and R.</li>
-            <li>Explain data cleaning, EDA, visualization and dashboards.</li>
-            <li>Guide learners through practical analytics projects.</li>
+          <li>Train learners in Power BI, Excel, Tableau, SQL, Python and R, from data cleaning and EDA to dashboards.</li>
+          <li>Teach machine learning basics: regression, decision trees and model evaluation.</li>
+          <li>Build datasets and case studies for KPI reporting, DAX measures and SQL queries.</li>
+          <li>Introduce Generative AI and n8n workflow automation.</li>
         </ul>
-    </div>
-
-    <br>
-
-    <div class="experience-card">
-        <h3>Data Analytics Intern</h3>
-        <strong>WebCastle Media Technologies</strong>
-
-        <div class="date">March 2026 – June 2026</div>
-
+      </div>
+    </article>
+    <article class="entry job" data-tools="powerbi dax powerquery">
+      <div class="when">March to June 2026</div>
+      <div>
+        <h4>Data Analytics Intern, WebCastle Media</h4>
         <ul>
-            <li>Worked with e-commerce data for analytics.</li>
-            <li>Created interactive Power BI dashboards.</li>
-            <li>Performed data cleaning and exploratory analysis.</li>
-            <li>Used Power Query, DAX and KPI reporting.</li>
+          <li>Built interactive Power BI dashboards on e-commerce data using Power Query, DAX and KPI reporting.</li>
+          <li>Cleaned and explored the data to find trends that supported business decisions.</li>
         </ul>
-    </div>
+      </div>
+    </article>
+
+    <h3 class="g">Projects</h3>
+    <details class="entry" data-tools="powerbi dax powerquery" open>
+      <summary><h4>Food Delivery Analytics Dashboard</h4><small>Power BI, Power Query, DAX</small></summary>
+      <div class="pbody">
+        <p>An interactive dashboard that tracks sales, delivery performance and customer trends, built with Power Query, DAX measures and KPI cards.</p>
+        <svg class="viz" viewBox="0 0 200 110" role="img" aria-label="Bar chart illustration"><g fill="currentColor"><rect class="b" x="14" y="50" width="26" height="55" style="animation-delay:.05s"/><rect class="b" x="52" y="30" width="26" height="75" style="animation-delay:.15s"/><rect class="b" x="90" y="62" width="26" height="43" style="animation-delay:.25s"/><rect class="b" x="128" y="14" width="26" height="91" style="animation-delay:.35s"/><rect class="b" x="166" y="40" width="26" height="65" style="animation-delay:.45s"/></g><path d="M4 106H196" stroke="currentColor" opacity=".4"/></svg>
+      </div>
+    </details>
+    <details class="entry" data-tools="excel">
+      <summary><h4>Website Traffic and Engagement Dashboard</h4><small>Excel, Pivot Tables</small></summary>
+      <div class="pbody">
+        <p>An Excel dashboard built with Pivot Tables, charts and formulas to show how visitors arrive and how they engage over time.</p>
+        <svg class="viz" viewBox="0 0 200 110" role="img" aria-label="Line chart illustration"><path d="M4 106H196" stroke="currentColor" opacity=".4" fill="none"/><polyline class="ln" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="8,88 44,70 80,78 116,40 152,50 192,14"/></svg>
+      </div>
+    </details>
+    <details class="entry" data-tools="python ml">
+      <summary><h4>Fetal Health Classification</h4><small>Python, machine learning</small></summary>
+      <div class="pbody">
+        <p>Cleaned and explored healthcare data, then trained and compared Logistic Regression, Decision Tree and Random Forest models using classification metrics.</p>
+        <svg class="viz" viewBox="0 0 200 110" role="img" aria-label="Confusion matrix illustration"><g fill="currentColor"><rect class="cell" x="30" y="6" width="68" height="46" style="animation-delay:.05s"/><rect class="cell" x="102" y="6" width="68" height="46" opacity=".2" style="animation-delay:.2s"/><rect class="cell" x="30" y="56" width="68" height="46" opacity=".2" style="animation-delay:.35s"/><rect class="cell" x="102" y="56" width="68" height="46" style="animation-delay:.5s"/></g></svg>
+      </div>
+    </details>
+  </div>
 </section>
 
-<section id="projects" class="projects">
-    <h2 class="section-title">My Projects</h2>
-    <p class="section-subtitle">
-        Practical projects showcasing my analytical skills
-    </p>
-
-    <div class="project-grid">
-
-        <div class="project-card">
-            <div class="project-icon">📊</div>
-
-            <h3>Food Delivery Analytics Dashboard</h3>
-
-            <p>
-                An interactive Power BI dashboard designed
-                to analyze sales, delivery performance and
-                customer trends.
-            </p>
-
-            <div class="project-tools">
-                Power BI · Power Query · DAX
-            </div>
-        </div>
-
-        <div class="project-card">
-            <div class="project-icon">📈</div>
-
-            <h3>Website Traffic Analytics</h3>
-
-            <p>
-                An Excel dashboard using Pivot Tables,
-                charts and formulas to analyze website
-                traffic and user engagement.
-            </p>
-
-            <div class="project-tools">
-                Excel · Pivot Tables · Charts
-            </div>
-        </div>
-
-        <div class="project-card">
-            <div class="project-icon">🤖</div>
-
-            <h3>Fetal Health Classification</h3>
-
-            <p>
-                A machine learning project using
-                classification algorithms to predict
-                fetal health categories from data.
-            </p>
-
-            <div class="project-tools">
-                Python · Pandas · Machine Learning
-            </div>
-        </div>
-
-    </div>
+<section class="s contact" id="contact">
+  <div class="wrap">
+    <h2 class="t">Contact</h2>
+    <p style="margin-bottom:18px">Hiring for a data analyst role, or have a dataset to explore? Write to me.</p>
+    <a class="big" href="mailto:adithyaunnikrishnankk@gmail.com">adithyaunnikrishnankk@gmail.com</a>
+    <a class="big" href="tel:+919562481749">9562481749</a>
+    <a class="big" href="https://www.linkedin.com/in/adithyaku" target="_blank" rel="noopener">linkedin.com/in/adithyaku</a>
+  </div>
 </section>
+</main>
+<footer><div class="wrap">© 2026 Adithya K U</div></footer>
 
-<section id="education">
-    <h2 class="section-title">Education</h2>
-    <p class="section-subtitle">Academic background</p>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    <div class="education-card">
-        <h3>Bachelor of Vocational Studies</h3>
-        <p>Software Development</p>
-        <p>St. Mary's College Autonomous, Thrissur</p>
-        <strong>Graduated: 2026</strong>
-    </div>
-</section>
+  /* theme */
+  $('#theme').onclick=function(){
+    var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme=d?'light':'dark';
+  };
 
-<section id="contact" class="contact">
-    <h2 class="section-title">Let's Connect</h2>
+  /* tool slicers */
+  var tools=[['powerbi','Power BI'],['excel','Excel'],['sql','SQL'],['python','Python'],['tableau','Tableau'],['r','R'],['dax','DAX'],['powerquery','Power Query'],['ml','Machine learning'],['n8n','n8n automation']];
+  var box=$('#slicers'),entries=$$('.entry'),active=null;
+  tools.forEach(function(t){
+    var b=document.createElement('button');b.type='button';b.textContent=t[1];b.setAttribute('aria-pressed','false');
+    b.onclick=function(){
+      active=active===t[0]?null:t[0];
+      $$('#slicers button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      if(active)b.setAttribute('aria-pressed','true');
+      var n=0;
+      entries.forEach(function(e){var hit=!active||e.dataset.tools.split(' ').indexOf(active)>-1;e.classList.toggle('dim',!hit);if(hit)n++});
+      $('#count').textContent=active?n+' of '+entries.length+' entries use '+t[1]+'.':'';
+    };
+    box.appendChild(b);
+  });
 
-    <p>
-        Interested in data analytics opportunities
-        or collaborating on projects?
-    </p>
-
-    <a href="mailto:adithyaunnikrishnankk@gmail.com"
-       class="button">
-        Email Me
-    </a>
-
-    <a href="https://www.linkedin.com/in/adithyaku-data-analyst-intern/"
-       target="_blank"
-       class="button button-outline">
-        LinkedIn
-    </a>
-
-    <br><br>
-
-    <p>
-        <strong>Phone:</strong> 9562481749
-    </p>
-</section>
-
-<footer>
-    <p>© 2026 Adithya K U | Data Analyst Portfolio</p>
-</footer>
-
+  /* active sheet tab */
+  var tabs=$$('.tabs a');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id?'true':'false')})}});
+  },{rootMargin:'-40% 0px -55% 0px'});
+  $$('section.s').forEach(function(s){io.observe(s)});
+})();
+</script>
 </body>
 </html>
